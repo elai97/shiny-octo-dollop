@@ -23,7 +23,7 @@ resource "google_compute_subnetwork" "connector_subnet" {
 # Required for private service connection to Cloud SQL
 resource "google_compute_global_address" "private_ip_address" {
   project      = var.project_id
-  name         = "private-ip-for-sql"
+  name         = "${var.network_name}-private-ip-for-sql"
   purpose      = "VPC_PEERING"
   address_type = "INTERNAL"
   prefix_length = 16
